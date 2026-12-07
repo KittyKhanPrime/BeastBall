@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1219">
+  <title>Beast Ball</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand"><i aria-hidden="true"></i> BEAST BALL</span>
+    <div class="room-status">
+      <span id="connection-label" class="status">ONLINE MULTIPLAYER</span>
+      <button class="quiet" id="leave-room" type="button" aria-label="Leave room" hidden>Leave</button>
+    </div>
+  </header>
+  <main>
+    <section id="home" class="home">
+      <div class="entry">
+        <p class="eyebrow">2–8 PLAYERS · SURVIVAL ARENA</p>
+        <h1>Beast<br><em>Ball.</em></h1>
+        <p class="intro">The beast chases whoever has the ball. Keep moving, pass it on, and be the last player standing.</p>
+        <form id="entry-form">
+          <label for="player-name">Player name</label>
+          <input id="player-name" maxlength="20" placeholder="Enter your name" required autocomplete="nickname">
+          <button id="create" type="button" class="primary">Create lobby <span aria-hidden="true">↗</span></button>
+          <div class="join-row">
+            <input id="room-code" maxlength="6" placeholder="ROOM CODE" aria-label="Room code" autocomplete="off" spellcheck="false">
+            <button id="join" type="submit">Join lobby</button>
+          </div>
+        </form>
+        <p id="notice" role="status" class="notice"></p>
+      </div>
+      <div class="intro-arena" aria-hidden="true"><canvas id="preview" width="980" height="980"></canvas></div>
+    </section>
+    <section id="lobby" class="lobby" hidden>
+      <p class="eyebrow">PRIVATE LOBBY</p>
+      <h1>Get ready.</h1>
+      <div class="room-grid">
+        <div class="panel">
+          <div class="panel-title"><h2>Players</h2><span id="seat-count"></span></div>
+          <ul id="players" class="players"></ul>
+        </div>
+        <div class="panel room-actions">
+          <p class="eyebrow">ROOM CODE</p>
+          <strong id="lobby-code" class="lobby-code"></strong>
+          <button type="button" id="copy">Copy invite link</button>
+          <label for="starting-lives">Lives per player</label>
+          <div class="lives-select">
+            <select id="starting-lives">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+            </select>
+          </div>
+          <button class="primary" type="button" id="ready">Ready up</button>
+          <button type="button" id="start" hidden>Start match</button>
+          <p id="lobby-note" class="hint" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section id="match" class="match" hidden>
+      <div class="match-layout">
+        <div class="match-playfield">
+          <div id="arena-wrap" class="arena-wrap">
+            <canvas id="arena" width="980" height="980" aria-label="Beast Ball arena"></canvas>
+            <div id="countdown" class="countdown" hidden>
+              <span id="round-label" class="eyebrow"></span>
+              <strong id="countdown-number"></strong>
+            </div>
+            <p id="paused-overlay" class="paused-overlay" role="status" hidden>Paused</p>
+            <div id="result" class="result panel" hidden>
+              <p class="eyebrow">MATCH OVER</p>
+              <h2 id="winner"></h2>
+              <button id="rematch" type="button" class="primary">Return to lobby</button>
+              <p id="rematch-note" class="hint"></p>
+            </div>
+          </div>
+          <div class="controls">
+            <span><kbd>Right click</kbd> Move / pass to player</span>
+            <div class="teleport-control">
+              <span><kbd>Space</kbd> Teleport toward cursor</span>
+              <progress id="teleport-cooldown" max="10" value="10" aria-label="Teleport charge"></progress>
+              <strong id="teleport-status">Ready</strong>
+            </div>
+          </div>
+        </div>
+        <aside class="panel scoreboard" aria-labelledby="scoreboard-title">
+          <h2 id="scoreboard-title">Scoreboard</h2>
+          <table aria-labelledby="scoreboard-title">
+            <thead><tr><th scope="col">Player</th><th scope="col">Lives</th></tr></thead>
+            <tbody id="scoreboard-players"></tbody>
+          </table>
+        </aside>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+
